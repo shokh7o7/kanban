@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KANBO — Drag and Drop Kanban Board</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+  <div class="loader">
+    <div class="loader-cards"><i></i><i></i><i></i></div>
+    <div class="loader-word"><span>K</span><span>A</span><span>N</span><span>B</span><span>O</span></div>
+    <p><b id="loadCount">0</b>% · sorting tasks</p>
+  </div>
+
+  <header class="header" id="header">
+    <a href="#home" class="logo"><i></i><i></i><i></i>KANBO</a>
+    <input type="checkbox" id="navToggle" class="nav-toggle">
+    <nav class="nav">
+      <a href="#board">Board</a>
+      <a href="#templates">Templates</a>
+      <a href="#stats">Stats</a>
+      <a href="#activity">Activity</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-right">
+      <a href="#board" class="btn btn-light btn-small">Open board</a>
+      <label for="navToggle" class="burger"><span></span><span></span></label>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-gradient"></div>
+      <p class="hero-kicker"><span>Plan</span><span>Drag</span><span>Done</span></p>
+      <div class="hero-stage">
+        <h1 class="hero-word" id="heroWord">KANBO</h1>
+        <div class="float-card fc-1">
+          <span class="fc-tag" style="background:#ef6f53">Urgent</span>
+          <b>Fix login bug</b>
+          <div class="fc-bar"><i style="width:70%"></i></div>
+        </div>
+        <div class="float-card fc-2">
+          <span class="fc-tag" style="background:#5fbf98">Done</span>
+          <b>Design homepage</b>
+          <div class="fc-bar"><i style="width:100%"></i></div>
+        </div>
+      </div>
+      <div class="hero-row">
+        <p class="hero-text">A calm project board for people who like to see the whole picture. Create columns, drag tasks where they belong and keep every board saved.</p>
+        <div class="hero-buttons">
+          <a href="#board" class="btn btn-light">Start planning</a>
+          <a href="#templates" class="btn btn-outline">Use a template</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="tape">
+      <div class="tape-track">
+        <span>To do</span><i></i><span>In progress</span><i></i><span>Review</span><i></i><span>Done</span><i></i><span>Drag it</span><i></i><span>Ship it</span><i></i>
+        <span>To do</span><i></i><span>In progress</span><i></i><span>Review</span><i></i><span>Done</span><i></i><span>Drag it</span><i></i><span>Ship it</span><i></i>
+      </div>
+    </div>
+
+    <section class="workspace" id="board">
+      <div class="work-head reveal">
+        <div>
+          <p class="eyebrow">Your boards</p>
+          <h2 class="board-title" id="boardTitle">Board</h2>
+          <p class="board-meta" id="boardMeta">0 columns · 0 tasks</p>
+        </div>
+        <div class="board-progress">
+          <div class="ring" id="boardRing" style="--p: 0"><b id="boardPercent">0%</b></div>
+          <span>done</span>
+        </div>
+      </div>
+
+      <div class="board-tabs reveal" id="boardTabs"></div>
+
+      <div class="toolbar reveal">
+        <label class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input type="text" id="searchInput" placeholder="Search tasks or tags">
+        </label>
+        <div class="select" id="filterBox">
+          <button class="select-btn"><span>All priorities</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></button>
+          <div class="select-menu">
+            <button data-filter="all">All priorities</button>
+            <button data-filter="urgent">Urgent</button>
+            <button data-filter="high">High</button>
+            <button data-filter="medium">Medium</button>
+            <button data-filter="low">Low</button>
+          </div>
+        </div>
+        <div class="tool-gap"></div>
+        <button class="btn btn-ghost btn-small" id="renameBoard">
+          <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z" /></svg>Rename
+        </button>
+        <button class="btn btn-ghost btn-small" id="exportBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>Export
+        </button>
+        <label class="btn btn-ghost btn-small">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg>Import
+          <input type="file" accept=".json,application/json" id="importInput" hidden>
+        </label>
+        <button class="btn btn-ghost btn-small danger" id="deleteBoard">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>Delete
+        </button>
+      </div>
+
+      <div class="board-scroll">
+        <div class="board" id="boardEl"></div>
+      </div>
+      <p class="save-note"><i></i><span id="saveNote">All changes are saved in this browser</span></p>
+    </section>
+
+    <section class="section templates" id="templates">
+      <div class="section-head">
+        <h2 class="big-title reveal">START<br><em>faster</em></h2>
+        <p class="section-text reveal">Pick a template and a new board with ready columns and example tasks appears in a second.</p>
+      </div>
+      <div class="template-grid">
+        <button class="template reveal" data-template="sprint" style="--g: linear-gradient(135deg, #6aa9f4, #9b8cf2)">
+          <span class="t-num">01</span>
+          <span class="t-word">SPRINT</span>
+          <span class="t-text">Backlog, In progress, Review, Done</span>
+          <span class="t-mini"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button class="template reveal" data-template="content" style="--g: linear-gradient(135deg, #f2c14e, #ef6f53)">
+          <span class="t-num">02</span>
+          <span class="t-word">CONTENT</span>
+          <span class="t-text">Ideas, Writing, Editing, Published</span>
+          <span class="t-mini"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button class="template reveal" data-template="study" style="--g: linear-gradient(135deg, #5fbf98, #6aa9f4)">
+          <span class="t-num">03</span>
+          <span class="t-word">STUDY</span>
+          <span class="t-text">To learn, Learning, Practice, Mastered</span>
+          <span class="t-mini"><i></i><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section stats" id="stats">
+      <div class="section-head">
+        <h2 class="big-title reveal">BOARD<br><em>numbers</em></h2>
+        <p class="section-text reveal">Live numbers for the board you have open. They change as soon as you move a card.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat reveal"><b id="statTotal">0</b><span>tasks</span></div>
+        <div class="stat reveal"><b id="statDone">0</b><span>done</span></div>
+        <div class="stat reveal"><b id="statOverdue">0</b><span>overdue</span></div>
+        <div class="stat reveal"><b id="statChecks">0%</b><span>checklists done</span></div>
+      </div>
+      <div class="stat-panels">
+        <div class="panel reveal">
+          <h3>Tasks per column</h3>
+          <div class="col-chart" id="colChart"></div>
+        </div>
+        <div class="panel reveal">
+          <h3>By priority</h3>
+          <ul class="prio-list" id="prioList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="brutal">
+      <div class="brutal-line" id="lineOne">MOVE IT.</div>
+      <div class="brutal-line outline" id="lineTwo">DONE.</div>
+      <div class="sticky st-1"><b>Call the client</b><span>Today</span></div>
+      <div class="sticky st-2"><b>Write report</b><span>Friday</span></div>
+      <div class="sticky st-3"><b>Coffee</b><span>Always</span></div>
+    </section>
+
+    <section class="section activity" id="activity">
+      <div class="section-head">
+        <h2 class="big-title reveal">LATEST<br><em>moves</em></h2>
+        <button class="btn btn-ghost btn-small reveal" id="clearActivity">Clear history</button>
+      </div>
+      <ul class="timeline" id="activityList"></ul>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="section-head">
+        <h2 class="big-title reveal">QUICK<br><em>answers</em></h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="qa reveal">
+          <button class="q">Where are my boards saved?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button>
+          <div class="a"><p>Every change is saved in your browser right away. Use Export to keep a copy as a file, and Import to open it on another computer.</p></div>
+        </div>
+        <div class="qa reveal">
+          <button class="q">How do I move a whole column?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button>
+          <div class="a"><p>Hold the dotted handle at the top of a column and drag it left or right.</p></div>
+        </div>
+        <div class="qa reveal">
+          <button class="q">Can I use it on my phone?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button>
+          <div class="a"><p>Yes. On a phone, open a card and use "Column" to move it, because touch screens do not support dragging here.</p></div>
+        </div>
+        <div class="qa reveal">
+          <button class="q">Which column counts as done?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button>
+          <div class="a"><p>The last column on the board. Move it to the end if you rename or reorder your columns.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#home" class="logo"><i></i><i></i><i></i>KANBO</a>
+    <p>Keyboard: N — new task in first column, Esc — close windows</p>
+    <p>&copy; 2026 KANBO</p>
+  </footer>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="modal-strip" id="modalStrip"></div>
+      <div class="modal-head">
+        <input type="text" id="cardTitle" class="title-input" placeholder="Task title" maxlength="80">
+        <button class="icon-btn" id="modalClose" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+
+      <div class="modal-grid">
+        <div class="modal-main">
+          <p class="field-label">Description</p>
+          <textarea id="cardDesc" rows="4" placeholder="Add more details..."></textarea>
+
+          <p class="field-label">Checklist <b id="checkCount">0/0</b></p>
+          <div class="check-bar"><i id="checkFill"></i></div>
+          <ul class="checklist" id="checklist"></ul>
+          <form class="inline-form" id="checkForm">
+            <input type="text" id="checkInput" placeholder="Add an item">
+            <button type="submit">Add</button>
+          </form>
+
+          <p class="field-label">Tags</p>
+          <div class="tags" id="tagList"></div>
+          <form class="inline-form" id="tagForm">
+            <input type="text" id="tagInput" placeholder="Type a tag and press Enter" maxlength="16">
+            <button type="submit">Add</button>
+          </form>
+        </div>
+
+        <div class="modal-side">
+          <p class="field-label">Column</p>
+          <div class="select" id="columnBox">
+            <button class="select-btn"><span id="columnName">—</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></button>
+            <div class="select-menu" id="columnMenu"></div>
+          </div>
+
+          <p class="field-label">Priority</p>
+          <div class="prio-pick" id="prioPick">
+            <button data-prio="low">Low</button>
+            <button data-prio="medium">Medium</button>
+            <button data-prio="high">High</button>
+            <button data-prio="urgent">Urgent</button>
+          </div>
+
+          <p class="field-label">Due date</p>
+          <input type="date" id="cardDue" class="date-input">
+
+          <p class="field-label">Color</p>
+          <div class="colors" id="colorPick"></div>
+
+          <p class="created" id="cardCreated"></p>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-ghost btn-small danger" id="deleteCard">Delete</button>
+        <button class="btn btn-ghost btn-small" id="duplicateCard">Duplicate</button>
+        <div class="tool-gap"></div>
+        <button class="btn btn-dark btn-small" id="saveCard">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="alert" id="alert">
+    <div class="alert-box">
+      <h3 id="alertTitle">Sure?</h3>
+      <p id="alertText"></p>
+      <input type="text" id="alertInput" class="alert-input" hidden maxlength="30">
+      <div class="alert-buttons">
+        <button class="btn btn-ghost btn-small" id="alertCancel">Cancel</button>
+        <button class="btn btn-dark btn-small" id="alertOk">Okay</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
